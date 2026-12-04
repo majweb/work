@@ -31,9 +31,19 @@ const confirmingFirmDeletion = ref(false);
 const firmBeingDeleted = ref(null);
 const deleteForm = useForm({});
 
+const deletePreview = ref(null);
+const deletePreviewLoading = ref(false);
+
 const confirmFirmDeletion = (firm) => {
     firmBeingDeleted.value = firm;
+    deletePreview.value = null;
+    deletePreviewLoading.value = true;
     confirmingFirmDeletion.value = true;
+
+    window.axios.get(route('admin.firms.deletePreview', firm.id))
+        .then(({ data }) => { deletePreview.value = data; })
+        .catch(() => { deletePreview.value = null; })
+        .finally(() => { deletePreviewLoading.value = false; });
 };
 
 const deleteFirm = () => {
@@ -631,27 +641,59 @@ onUnmounted(() => {
         </div>
 
         <!-- Delete Firm Confirmation Modal -->
-        <ConfirmationModal :show="confirmingFirmDeletion" @close="confirmingFirmDeletion = false">
+        <ConfirmationModal :show="confirmingFirmDeletion" @close="!deleteForm.processing && (confirmingFirmDeletion = false)">
             <template #title>
                 Usuń firmę
             </template>
 
             <template #content>
-                Czy na pewno chcesz usunąć firmę {{ firmBeingDeleted?.name }}? Tej operacji nie można cofnąć.
+                <p>
+                    Czy na pewno chcesz usunąć firmę <strong>{{ firmBeingDeleted?.name }}</strong> razem z całą jej zawartością na portalu? Tej operacji nie można cofnąć.
+                </p>
+
+                <p v-if="deletePreviewLoading" class="mt-4 text-sm text-gray-500">Sprawdzam, co zostanie usunięte…</p>
+
+                <div v-else-if="deletePreview" class="mt-4 text-sm">
+                    <div v-if="deletePreview.blockers.length" class="rounded-lg bg-red-50 p-3 text-red-700">
+                        <p class="font-bold">Tej firmy nie można usunąć:</p>
+                        <ul class="mt-1 list-disc pl-5">
+                            <li v-for="reason in deletePreview.blockers" :key="reason">{{ reason }}</li>
+                        </ul>
+                        <p class="mt-2">Zablokuj ją zamiast usuwać.</p>
+                    </div>
+
+                    <div v-else>
+                        <p class="font-bold">Zostanie usunięte:</p>
+                        <ul class="mt-1 list-disc pl-5 text-gray-700">
+                            <li>rekruterzy: {{ deletePreview.recruiters }}</li>
+                            <li>ogłoszenia: {{ deletePreview.projects }}</li>
+                            <li>aplikacje (razem z CV, nagraniami i notatkami): {{ deletePreview.aplications }}</li>
+                            <li>kandydaci w bazie firmy: {{ deletePreview.candidates }}</li>
+                            <li>rozmowy w komunikatorze: {{ deletePreview.conversations }}</li>
+                            <li>artykuły: {{ deletePreview.articles }}</li>
+                            <li>banery: {{ deletePreview.banners }}</li>
+                            <li>firmy zewnętrzne: {{ deletePreview.external_companies }}</li>
+                        </ul>
+                    </div>
+                </div>
             </template>
 
             <template #footer>
-                <SecondaryButton @click="confirmingFirmDeletion = false">
+                <SecondaryButton :disabled="deleteForm.processing" @click="confirmingFirmDeletion = false">
                     Anuluj
                 </SecondaryButton>
 
                 <DangerButton
-                    class="ml-3"
-                    :class="{ 'opacity-25': deleteForm.processing }"
-                    :disabled="deleteForm.processing"
+                    class="ml-3 gap-2"
+                    :class="{ 'opacity-25': !deleteForm.processing && (deletePreviewLoading || deletePreview?.blockers?.length), 'opacity-75 cursor-wait': deleteForm.processing }"
+                    :disabled="deleteForm.processing || deletePreviewLoading || !!deletePreview?.blockers?.length"
                     @click="deleteFirm"
                 >
-                    Usuń firmę
+                    <svg v-if="deleteForm.processing" class="animate-spin h-3.5 w-3.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    {{ deleteForm.processing ? 'Usuwanie…' : 'Usuń firmę' }}
                 </DangerButton>
             </template>
         </ConfirmationModal>

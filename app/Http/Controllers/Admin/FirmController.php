@@ -6,10 +6,13 @@ use App\Exports\FirmsExport;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\FirmUpdateRequest;
 use App\Models\User;
+use App\Services\FirmPurgeService;
 use App\Services\Helper;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
 use Maatwebsite\Excel\Facades\Excel;
@@ -375,25 +378,24 @@ class FirmController extends Controller
         return back();
     }
 
-    public function destroy(User $user): RedirectResponse
+    public function deletePreview(User $user, FirmPurgeService $purgeService): JsonResponse
     {
-        if (\App\Models\Transaction::where('user_id', $user->id)->exists() || \App\Models\Invoice::where('user_id', $user->id)->exists()) {
-            return back()->with('flash.banner', 'Nie można usunąć firmy, która posiada transakcje lub faktury.')->with('flash.bannerStyle', 'danger');
+        return response()->json($purgeService->preview($user));
+    }
+
+    public function destroy(User $user, FirmPurgeService $purgeService): RedirectResponse
+    {
+        if ($reasons = $purgeService->blockers($user)) {
+            return back()
+                ->with('flash.banner', 'Nie można usunąć firmy: '.implode(' ', $reasons).' Zablokuj ją zamiast usuwać.')
+                ->with('flash.bannerStyle', 'danger');
         }
 
-        DB::transaction(function () use ($user) {
-            // Usuwamy powiązane dane, jeśli istnieją
-            if ($user->firm) {
-                $user->firm->delete();
-            }
+        $summary = $purgeService->purge($user);
 
-            // Usuwamy rekruterów powiązanych z tą firmą (opcjonalnie, zależy od wymagań, ale zazwyczaj firma ma rekruterów)
-            // User::where('recruiter_from_firm_id', $user->id)->delete();
-
-            $user->delete();
-        });
+        Log::info('Admin usunął firmę', ['firm_id' => $user->id, 'email' => $user->email, 'admin_id' => auth()->id(), 'summary' => $summary]);
 
         return redirect()->route('admin.firms.index')
-            ->with('flash.banner', 'Firma została pomyślnie usunięta.');
+            ->with('flash.banner', "Firma została usunięta razem z {$summary['projects']} ogłoszeniami, {$summary['aplications']} aplikacjami i {$summary['recruiters']} rekruterami.");
     }
 }

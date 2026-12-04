@@ -448,6 +448,7 @@ Route::middleware([
         Route::get('firms/{user}/credits', [App\Http\Controllers\Admin\FirmController::class, 'manageCredits'])->name('firms.manageCredits');
         Route::get('firms/{user}/offers', [App\Http\Controllers\Admin\FirmController::class, 'offers'])->name('firms.offers');
         Route::get('firms/{user}/recruiters', [App\Http\Controllers\Admin\FirmController::class, 'recruiters'])->name('firms.recruiters');
+        Route::get('firms/{user}/delete-preview', [App\Http\Controllers\Admin\FirmController::class, 'deletePreview'])->name('firms.deletePreview');
         Route::delete('firms/{user}', [App\Http\Controllers\Admin\FirmController::class, 'destroy'])->name('firms.destroy');
 
         // Impersonalizacja
