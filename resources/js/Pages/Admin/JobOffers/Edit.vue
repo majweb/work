@@ -621,7 +621,9 @@ const initializeMap = () => {
         marker: false,
         placeholder: __('translate.enterAddress'),
         countries: form.countryWork?.countryCode?.toLowerCase() || 'pl',
-        language: usePage().props.language, // Fix: usePage().props.language instead of locale
+        // Miasto zapisujemy zawsze po polsku (albo w oryginale, gdy nie ma polskiej nazwy), niezależnie od języka
+        // rekrutera - inaczej np. Chorzów z ukraińskiej wersji strony zapisuje się jako "Хожув" i tak widzą go wszyscy
+        language: 'pl',
     });
 
     geocoderContainer.value.appendChild(geocoder.value.onAdd(map.value));
