@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Firm;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\FirmUpdateRequest;
+use App\Notifications\FirmRegisteredNotification;
 use App\Services\CrmService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 
 class FirmController extends Controller
 {
@@ -41,7 +43,15 @@ class FirmController extends Controller
             'countryInvoiceJson' => $firmData['invoice_same'] ? $firmData['countryJson'] : $firmData['countryInvoiceJson'],
         ];
 
+        $hadNip = filled($firm->nip);
+
         $firm->update($data);
+
+        // E-mail o nowej firmie do zespołu Work4you (kolejka) - tylko przy pierwszym uzupełnieniu NIP przez firmę.
+        if (! $hadNip && filled($firm->nip)) {
+            Notification::route('mail', config('mail.firm_registration_recipients'))
+                ->notify(new FirmRegisteredNotification(Auth::user()));
+        }
 
         if (config('services.crm.url') && config('services.crm.key')) {
             try {
