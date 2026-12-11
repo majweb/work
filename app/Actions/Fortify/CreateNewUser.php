@@ -5,7 +5,6 @@ namespace App\Actions\Fortify;
 use App\Models\Agreement;
 use App\Models\Foundation;
 use App\Models\User;
-use App\Notifications\FirmRegisteredNotification;
 use App\Notifications\SystemActivityNotification;
 use App\Services\CrmService;
 use App\Services\Newsletter\NewsletterSubscriptions;
@@ -125,9 +124,7 @@ class CreateNewUser implements CreatesNewUsers
                     'role' => 'firm',
                 ]));
 
-                // E-mail o nowej firmie do zespołu Work4you (kolejka)
-                Notification::route('mail', config('mail.firm_registration_recipients'))
-                    ->notify(new FirmRegisteredNotification($user));
+                // E-mail do zespołu Work4you idzie dopiero, gdy firma uzupełni NIP w profilu (Firm\FirmController).
             }
         }
 

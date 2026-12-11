@@ -10,6 +10,7 @@ use Illuminate\Notifications\Notification;
 
 /**
  * E-mail (z kolejki) do zespołu Work4you o nowej firmie zarejestrowanej w portalu.
+ * Wysyłany, gdy firma po raz pierwszy uzupełni NIP w profilu (Firm\FirmController), nie przy samej rejestracji.
  * Odbiorcy: config('mail.firm_registration_recipients').
  */
 class FirmRegisteredNotification extends Notification implements ShouldQueue
@@ -34,6 +35,7 @@ class FirmRegisteredNotification extends Notification implements ShouldQueue
             ->line('W portalu Work4you.global zarejestrowała się nowa firma.')
             ->line('Nazwa: '.$this->firm->name)
             ->line('E-mail: '.$this->firm->email)
+            ->line('NIP: '.$this->firm->firm?->nip)
             // Bez linku do panelu admina - odbiorcy nie muszą mieć konta admina
             ->line('Data rejestracji: '.$this->firm->created_at?->timezone('Europe/Warsaw')->format('d.m.Y H:i'))
             ->salutation('Work4you.global');
