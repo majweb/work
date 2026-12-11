@@ -72,7 +72,11 @@ class NewsletterCampaignTest extends TestCase
             'cta_text' => 'Alle Angebote ansehen',
             'offers_heading' => 'Empfohlene Angebote',
             'offer_button' => 'Ansehen',
-            'footer_reason' => 'Sie erhalten diese Nachricht, weil Sie den Newsletter abonniert haben.',
+            'footer_commercial' => 'Diese Nachricht ist eine Handelsinformation.',
+            'footer_controller' => 'Verantwortlicher / Absender: Work 4 You Global OÜ, Narva mnt 13-27, 10151 Tallinn, Registernummer: 17504644, E-Mail: contact@work4you.global.',
+            'footer_rights' => 'Sie haben das Recht auf Auskunft, Berichtigung und Löschung Ihrer Daten.',
+            'footer_unsubscribe' => 'Sie können sich jederzeit kostenlos abmelden, indem Sie <a href="[[remove]]">hier abmelden</a> klicken.',
+            'footer_privacy' => 'Details finden Sie in unserer <a href="{{privacy_url}}">Datenschutzerklärung</a>.',
             'unsubscribe_text' => 'Abmelden',
         ];
 
@@ -177,6 +181,15 @@ class NewsletterCampaignTest extends TestCase
         $this->assertNotNull($german, 'Niemiecki szkic powinien mieć przetłumaczony temat');
         $this->assertStringContainsString('lang="de"', $german[0]['content']['html']);
 
+        // Stopka prawna po niemiecku: link wypisu w akapicie i na dole, link do polityki prywatności, dane spółki
+        $html = $german[0]['content']['html'];
+        $this->assertStringContainsString('<a href="[[remove]]" target="_blank" style="color:#ffffff; text-decoration:underline;">hier abmelden</a>', $html);
+        $this->assertStringContainsString('<a href="'.route('front.privacy').'" target="_blank" style="color:#ffffff; text-decoration:underline;">Datenschutzerklärung</a>', $html);
+        $this->assertStringContainsString('Work 4 You Global OÜ, Narva mnt 13-27, 10151 Tallinn', $html);
+        // Dolny wiersz linków usunięty - link wypisu jest tylko w akapicie
+        $this->assertSame(1, substr_count($html, 'href="[[remove]]"'));
+        $this->assertStringNotContainsString('>Abmelden</a>', $html);
+
         // Polski nie jest tłumaczony - jedno zapytanie do OpenAI (dla niemieckiego)
         OpenAI::assertSent(\OpenAI\Resources\Chat::class, fn ($method, $params) => str_contains($params['messages'][0]['content'], 'German'));
     }
@@ -198,6 +211,63 @@ class NewsletterCampaignTest extends TestCase
         $this->actingAs($this->admin)->post(route('admin.newsletter-campaigns.retry', [$locale->newsletter_campaign_id, $locale->id]));
 
         $this->assertSame(NewsletterCampaignLocale::STATUS_DRAFT_CREATED, $locale->fresh()->status);
+    }
+
+    public function test_retry_with_translation_saved_before_new_footer_translates_only_footer(): void
+    {
+        $this->fakeGetResponse();
+        Newsletter::create(['email' => 'b@example.com', 'country_code' => 'de', 'locale' => 'de']);
+        $this->fakeTranslation();
+        $this->actingAs($this->admin)->post(route('admin.newsletter-campaigns.store'), $this->campaignPayload());
+
+        // Stan jak po błędzie GetResponse sprzed wdrożenia: tłumaczenie zapisane ze starą stopką, bez szkicu
+        $locale = NewsletterCampaignLocale::firstOrFail();
+        $old = array_diff_key($locale->translated, array_flip(NewsletterRenderer::FOOTER_KEYS)) + ['footer_reason' => 'Alt'];
+        $locale->update(['translated' => $old, 'getresponse_newsletter_id' => null, 'status' => NewsletterCampaignLocale::STATUS_FAILED]);
+
+        $this->fakeTranslation(['subject' => 'NIE POWINNO ZASTĄPIĆ TEMATU']);
+        $this->actingAs($this->admin)->post(route('admin.newsletter-campaigns.retry', [$locale->newsletter_campaign_id, $locale->id]));
+
+        $locale->refresh();
+        $this->assertSame(NewsletterCampaignLocale::STATUS_DRAFT_CREATED, $locale->status);
+        $this->assertSame('Neue Jobs in Deutschland', $locale->translated['subject']);
+        $this->assertSame('Diese Nachricht ist eine Handelsinformation.', $locale->translated['footer_commercial']);
+        // Do OpenAI poszły tylko brakujące teksty stopki
+        OpenAI::assertSent(\OpenAI\Resources\Chat::class, function ($method, $params) {
+            $sent = json_decode($params['messages'][1]['content'], true);
+
+            return array_keys($sent) === NewsletterRenderer::FOOTER_KEYS;
+        });
+    }
+
+    public function test_footer_keeps_only_known_links_and_escapes_text(): void
+    {
+        $campaign = new NewsletterCampaign($this->campaignPayload());
+        $renderer = app(NewsletterRenderer::class);
+        $texts = $renderer->sourceTexts($campaign);
+        $texts['footer_privacy'] = 'Mehr in der <a href="{{privacy_url}}" onclick="x()">Datenschutzerklärung</a> & <a href="https://evil.test">hier</a><script>alert(1)</script>';
+
+        $html = $renderer->render($campaign, 'de', $texts);
+
+        $this->assertStringContainsString('<a href="'.route('front.privacy').'" target="_blank" style="color:#ffffff; text-decoration:underline;">Datenschutzerklärung</a> &amp; hier', $html);
+        $this->assertStringNotContainsString('evil.test', $html);
+        $this->assertStringNotContainsString('onclick', $html);
+        $this->assertStringNotContainsString('<script>', $html);
+
+        // Polska wersja (podgląd w panelu): pełna stopka z danymi spółki i oboma linkami
+        $polish = $renderer->render($campaign, 'pl', $renderer->sourceTexts($campaign));
+        $this->assertStringContainsString('Niniejsza wiadomość ma charakter informacji handlowej', $polish);
+        $this->assertStringContainsString('numerem: 17504644, e-mail: contact@work4you.global.', $polish);
+        $this->assertStringContainsString('klikając <a href="[[remove]]" target="_blank" style="color:#ffffff; text-decoration:underline;">Wypisz się tutaj</a>.', $polish);
+        $this->assertStringContainsString('w naszej <a href="'.route('front.privacy').'"', $polish);
+        $this->assertStringNotContainsString('{{', $polish);
+        $this->assertStringNotContainsString('>work4you.global</a>', $polish);
+
+        // Tłumaczenie zgubiło link wypisu w akapicie - doklejamy go, bo bez [[remove]] mail nie może wyjść
+        $texts['footer_unsubscribe'] = 'Sie können sich jederzeit abmelden.';
+        $texts['unsubscribe_text'] = 'Abmelden';
+        $html = $renderer->render($campaign, 'de', $texts);
+        $this->assertStringContainsString('Sie können sich jederzeit abmelden. <a href="[[remove]]" target="_blank" style="color:#ffffff; text-decoration:underline;">Abmelden</a>', $html);
     }
 
     public function test_campaign_requires_getresponse_key(): void

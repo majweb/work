@@ -42,7 +42,14 @@ class PrepareNewsletterLocale implements ShouldQueue
         $item->update(['status' => NewsletterCampaignLocale::STATUS_TRANSLATING, 'error' => null]);
 
         try {
-            $texts = $item->translated ?: $translator->translate($renderer->sourceTexts($campaign), $item->locale);
+            $source = $renderer->sourceTexts($campaign);
+            $texts = $item->translated ?: $translator->translate($source, $item->locale);
+
+            // Tłumaczenie zapisane przed zmianą szablonu (np. ponowienie po błędzie GetResponse) - dotłumaczamy tylko brakujące teksty, np. nową stopkę
+            $missing = array_diff_key($source, $texts);
+            if ($missing) {
+                $texts += $translator->translate($missing, $item->locale);
+            }
             $item->update(['translated' => $texts]);
 
             $html = $renderer->render($campaign, $item->locale, $texts);

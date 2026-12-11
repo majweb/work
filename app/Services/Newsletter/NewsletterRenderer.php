@@ -20,9 +20,18 @@ class NewsletterRenderer
         'offers_heading' => 'Polecane oferty',
         'offer_button' => 'Zobacz',
         'categories_heading' => 'Oferty pracy według branży',
-        'footer_reason' => 'Otrzymujesz tę wiadomość, ponieważ zapisałeś się na newsletter w serwisie Work4you.global.',
+        // Stopka prawna (informacja handlowa, RODO). Linki jako <a> z umownym href - renderer podstawia adresy
+        // i escapuje resztę tekstu (footerHtml). Dane spółki zostają bez tłumaczenia.
+        'footer_commercial' => 'Niniejsza wiadomość ma charakter informacji handlowej i została wysłana na podstawie Twojej uprzedniej zgody lub w związku z łączącą nas relacją handlową.',
+        'footer_controller' => 'Administrator danych / Nadawca: Work 4 You Global OÜ, Narva mnt 13-27, 10151 Tallinn, wpisana do estońskiego rejestru spółek pod numerem: 17504644, e-mail: contact@work4you.global.',
+        'footer_rights' => 'Przysługuje Ci prawo dostępu do swoich danych osobowych, ich sprostowania, usunięcia, ograniczenia przetwarzania, prawo wniesienia sprzeciwu wobec marketingu bezpośredniego oraz prawo wycofania zgody w dowolnym momencie (bez wpływu na zgodność z prawem przetwarzania dokonanego przed jej wycofaniem). Masz również prawo wniesienia skargi do właściwego organu nadzorczego ds. ochrony danych osobowych w państwie swojego zwykłego pobytu, miejsca pracy lub miejsca popełnienia domniemanego naruszenia.',
+        'footer_unsubscribe' => 'Jeśli nie chcesz otrzymywać od nas dalszych informacji handlowych, możesz bezpłatnie zrezygnować w dowolnym momencie, klikając <a href="[[remove]]">Wypisz się tutaj</a>. Twoje żądanie zostanie zrealizowane niezwłocznie (nie później niż w ciągu 10 dni roboczych, zgodnie z obowiązującymi przepisami).',
+        'footer_privacy' => 'Szczegółowe informacje na temat zasad przetwarzania i ochrony Twoich danych osobowych znajdziesz w naszej <a href="{{privacy_url}}">Polityce Prywatności</a>.',
+        // Zapasowy tekst linku wypisu - doklejany do akapitu, gdyby tłumaczenie zgubiło w nim link (GetResponse wymaga [[remove]])
         'unsubscribe_text' => 'Wypisz się',
     ];
+
+    public const FOOTER_KEYS = ['footer_commercial', 'footer_controller', 'footer_rights', 'footer_unsubscribe', 'footer_privacy'];
 
     /**
      * Teksty wysyłki do przetłumaczenia (polski oryginał).
@@ -73,9 +82,13 @@ class NewsletterRenderer
             'content' => $texts['content'] ?? '',
             'offers_heading' => e($texts['offers_heading'] ?? self::FIXED_TEXTS['offers_heading']),
             'categories_heading' => e($texts['categories_heading'] ?? self::FIXED_TEXTS['categories_heading']),
-            'footer_reason' => e($texts['footer_reason'] ?? self::FIXED_TEXTS['footer_reason']),
-            'unsubscribe_text' => e($texts['unsubscribe_text'] ?? self::FIXED_TEXTS['unsubscribe_text']),
         ];
+        foreach (self::FOOTER_KEYS as $key) {
+            $values[$key] = $this->footerHtml($texts[$key] ?? self::FIXED_TEXTS[$key]);
+        }
+        if (! str_contains($values['footer_unsubscribe'], 'href="[[remove]]"')) {
+            $values['footer_unsubscribe'] .= ' '.$this->footerHtml('<a href="[[remove]]">'.($texts['unsubscribe_text'] ?? self::FIXED_TEXTS['unsubscribe_text']).'</a>');
+        }
 
         // Najpierw usuwamy komentarz z opisem znaczników, żeby nie trafił do maila
         $html = preg_replace('/<!--\s*Szablon newslettera.*?-->\s*/s', '', $html, 1);
@@ -180,6 +193,29 @@ class NewsletterRenderer
         }
 
         return str_replace(['{{cta_text}}', '{{cta_url}}'], [e($text), e($url)], $html);
+    }
+
+    /**
+     * Akapit stopki: tekst escapowany, a z linków zostają tylko dwa znane - wypis ([[remove]], znacznik GetResponse)
+     * i polityka prywatności ({{privacy_url}}). Inne tagi i adresy z tłumaczenia są usuwane.
+     */
+    protected function footerHtml(string $text): string
+    {
+        $targets = ['[[remove]]' => '[[remove]]', '{{privacy_url}}' => route('front.privacy')];
+        $html = '';
+        $position = 0;
+
+        preg_match_all('/<a\b[^>]*\bhref\s*=\s*"([^"]*)"[^>]*>(.*?)<\/a>/is', $text, $links, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
+        foreach ($links as [$whole, $href, $label]) {
+            $html .= e(strip_tags(substr($text, $position, $whole[1] - $position)));
+            $label = e(strip_tags($label[0]));
+            $html .= isset($targets[$href[0]])
+                ? '<a href="'.e($targets[$href[0]]).'" target="_blank" style="color:#ffffff; text-decoration:underline;">'.$label.'</a>'
+                : $label;
+            $position = $whole[1] + strlen($whole[0]);
+        }
+
+        return $html.e(strip_tags(substr($text, $position)));
     }
 
     protected function formatAmount($value): string
