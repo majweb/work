@@ -1354,6 +1354,7 @@ return [
         'subscribe' => '구독',
         'privacy_notice' => '구독함으로써 귀하는 당사의 개인정보처리방침에 동의합니다.',
         'privacy_policy' => '개인정보처리방침',
+        'cookie_settings' => '쿠키 설정',
         'owner' => '연락처/법적 정보',
         'terms' => '약관',
         'cookies' => '쿠키',

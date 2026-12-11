@@ -1353,6 +1353,7 @@ return [
         'subscribe' => 'ОБУНА ШАВЕД',
         'privacy_notice' => 'БО ОБУНА ШАВИДАНИ ХУД, ШУМО СИЁСАТИ МАХФИЯТИ МОРО ҚАБУЛ МЕКУНЕД.',
         'privacy_policy' => 'СИЁСАТИ МАХФИЯТ',
+        'cookie_settings' => 'ТАНЗИМОТИ COOKIE',
         'owner' => 'ТАМОС / МАЪЛУМОТИ ҲУҚУҚӢ',
         'terms' => 'ШАРТҲО',
         'cookies' => 'COOKIES',

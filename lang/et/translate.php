@@ -1089,6 +1089,7 @@ return [
         'subscribe' => 'LIITU',
         'privacy_notice' => 'LIITUDES NÕUSTUTE MEIE PRIVAATSUSPOLIITIKAGA.',
         'privacy_policy' => 'PRIVAATSUSPOLIITIKA',
+        'cookie_settings' => 'KÜPSISTE SEADED',
         'owner' => 'KONTAKT/ÕIGUSLIK TEAVE',
         'terms' => 'REEGLID',
         'cookies' => 'KÜPSISED',

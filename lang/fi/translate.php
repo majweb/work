@@ -1351,6 +1351,7 @@ return [
         'subscribe' => 'TILAA',
         'privacy_notice' => 'TILAAMALLA HYVÄKSYT TIETOSUOJASELOSTEEMME.',
         'privacy_policy' => 'TIETOSUOJASELOSTE',
+        'cookie_settings' => 'EVÄSTEASETUKSET',
         'owner' => 'YHTEYSTIEDOT/OIKEUDELLISET TIEDOT',
         'terms' => 'SÄÄNNÖT JA EHDOT',
         'cookies' => 'EVÄSTEET',

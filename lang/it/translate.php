@@ -1351,6 +1351,7 @@ return [
         'subscribe' => 'ISCRIVITI',
         'privacy_notice' => 'ISCRIVENDOTI, ACCETTI LA NOSTRA INFORMATIVA SULLA PRIVACY.',
         'privacy_policy' => 'INFORMATIVA SULLA PRIVACY',
+        'cookie_settings' => 'IMPOSTAZIONI COOKIE',
         'owner' => 'CONTATTO/NOTE LEGALI',
         'terms' => 'REGOLAMENTO',
         'cookies' => 'COOKIE',

@@ -1382,6 +1382,7 @@ return [
         'subscribe' => 'ПАДПІСАЦЦА',
         'privacy_notice' => 'ПАДПІСВАЮЧЫСЯ, ВЫ ПРЫМАЕЦЕ НАШУ ПАЛІТЫКУ ПРЫВАТНАСЦІ.',
         'privacy_policy' => 'ПАЛІТЫКА ПРЫВАТНАСЦІ',
+        'cookie_settings' => 'НАЛАДЫ COOKIES',
         'owner' => 'КАНТАКТ/ЮРЫДЫЧНАЯ ІНФАРМАЦЫЯ',
         'terms' => 'ПРАВІЛЫ',
         'cookies' => 'COOKIES',

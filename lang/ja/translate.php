@@ -1350,6 +1350,7 @@ return [
         'subscribe' => '登録する',
         'privacy_notice' => '登録することにより、当社のプライバシーポリシーに同意したものとみなされます。',
         'privacy_policy' => 'プライバシーポリシー',
+        'cookie_settings' => 'Cookie設定',
         'owner' => 'お問い合わせ / 免責事項・運営者情報',
         'terms' => '利用規約',
         'cookies' => 'Cookieについて',

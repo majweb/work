@@ -1364,6 +1364,7 @@ return [
         'subscribe' => 'SUBSCRIBE',
         'privacy_notice' => 'BY SUBSCRIBING, YOU ACCEPT OUR PRIVACY POLICY.',
         'privacy_policy' => 'PRIVACY POLICY',
+        'cookie_settings' => 'COOKIE SETTINGS',
         'owner' => 'CONTACT / LEGAL INFORMATION',
         'terms' => 'TERMS AND CONDITIONS',
         'cookies' => 'COOKIES',

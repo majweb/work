@@ -1403,6 +1403,7 @@ return [
 
         'privacy_notice' => 'PRIJAVOM PRIHVATATE NAŠU POLITIKU PRIVATNOSTI.',
         'privacy_policy' => 'POLITIKA PRIVATNOSTI',
+        'cookie_settings' => 'POSTAVKE KOLAČIĆA',
         'owner' => 'KONTAKT/PRAVNE INFORMACIJE',
         'terms' => 'PRAVILNIK',
         'cookies' => 'KOLAČIĆI',

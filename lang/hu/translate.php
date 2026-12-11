@@ -1353,6 +1353,7 @@ return [
         'subscribe' => 'FELIRATKOZÁS',
         'privacy_notice' => 'A FELIRATKOZÁSSAL ELFOGADJA AZ ADATVÉDELMI IRÁNYELVEINKET.',
         'privacy_policy' => 'ADATVÉDELMI IRÁNYELVEK',
+        'cookie_settings' => 'SÜTIBEÁLLÍTÁSOK',
         'owner' => 'KAPCSOLAT/JOGI INFORMÁCIÓK',
         'terms' => 'SZABÁLYZAT',
         'cookies' => 'SÜTIK (COOKIES)',

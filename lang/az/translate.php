@@ -1358,6 +1358,7 @@ return [
         'subscribe' => 'ABUNƏ OL',
         'privacy_notice' => 'ABUNƏ OLARAQ MƏXFİLİK SİYASƏTİMİZİ QƏBUL EDİRSİNİZ.',
         'privacy_policy' => 'MƏXFİLİK SİYASƏTİ',
+        'cookie_settings' => 'KUKİ PARAMETRLƏRİ',
         'owner' => 'ƏLAQƏ/HÜQUQİ MƏLUMATLAR',
         'terms' => 'QAYDALAR',
         'cookies' => 'COOKIES',

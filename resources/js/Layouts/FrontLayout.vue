@@ -154,8 +154,13 @@ const canAddOffer = computed(() => {
     return hasRole('firm') || hasRole('recruit');
 });
 
+// "Ustawienia cookies" w stopce - tylko gdy na stronie jest CookieYes (wklejony w kodzie strony w panelu, czyli na produkcji)
+const hasCookieYes = ref(false);
+const openCookieSettings = () => window.revisitCkyConsent?.();
+
 onMounted(() => {
     isClient.value = true;
+    hasCookieYes.value = !!document.querySelector('script[src*="cookieyes.com"]');
     if (typeof window !== 'undefined') {
         ogUrl.value = window.location.href;
 
@@ -1124,6 +1129,7 @@ const socialLinks = [
                             <Link class="text-[#0A2C5C] uppercase" :href="route('front.privacy')">{{ __('translate.footer.privacy_policy') }}</Link>
                             <Link class="text-[#0A2C5C] uppercase" :href="route('front.owner')">{{ __('translate.footer.owner') }}</Link>
                             <Link class="text-[#0A2C5C] uppercase" :href="route('front.terms')">{{ __('translate.footer.terms') }}</Link>
+                            <button v-if="hasCookieYes" type="button" class="text-[#0A2C5C] uppercase" @click="openCookieSettings">{{ __('translate.footer.cookie_settings') }}</button>
                         </div>
                         <p class="text-[10px] font-black text-[#0A2C5C] uppercase tracking-[0.2em]">
                             {{ __('translate.footer.copyright') }}

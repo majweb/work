@@ -1337,6 +1337,7 @@ return [
         'subscribe' => 'PRIJAVI SE',
         'privacy_notice' => 'PRIJAVLJIVANJEM, PRIHVATATE NAŠU POLITIKU PRIVATNOSTI.',
         'privacy_policy' => 'POLITIKA PRIVATNOSTI',
+        'cookie_settings' => 'PODEŠAVANJA KOLAČIĆA',
         'owner' => 'KONTAKT/PRAVNE INFORMACIJE',
         'terms' => 'USLOVI',
         'cookies' => 'KOLAČIĆI',

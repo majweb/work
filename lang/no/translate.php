@@ -1337,6 +1337,7 @@ return [
         'subscribe' => 'MELD DEG PÅ',
         'privacy_notice' => 'VED Å MELDE DEG PÅ, GODTAR DU VÅR PERSONVERNERKLÆRING.',
         'privacy_policy' => 'PERSONVERNERKLÆRING',
+        'cookie_settings' => 'INNSTILLINGER FOR INFORMASJONSKAPSLER',
         'owner' => 'KONTAKT/JURIDISK INFORMASJON',
         'terms' => 'VILKÅR',
         'cookies' => 'COOKIES',

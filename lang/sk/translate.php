@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'PRIHLÁSIŤ SA',
         'privacy_notice' => 'PRIHLÁSENÍM SÚHLASÍTE S NAŠOU ZÁSADAMI OCHRANY OSOBNÝCH ÚDAJOV.',
         'privacy_policy' => 'ZÁSADY OCHRANY OSOBNÝCH ÚDAJOV',
+        'cookie_settings' => 'NASTAVENIA COOKIES',
         'owner' => 'KONTAKT/PRÁVNE INFORMÁCIE',
         'terms' => 'PODMIENKY',
         'cookies' => 'COOKIES',

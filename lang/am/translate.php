@@ -1359,6 +1359,7 @@ return [
         'subscribe' => 'ይመዝገቡ',
         'privacy_notice' => 'በመመዝገብ የግላዊነት ፖሊሲያችንን ትቀበላላችሁ።',
         'privacy_policy' => 'የግላዊነት ፖሊሲ',
+        'cookie_settings' => 'የኩኪ ቅንብሮች',
         'owner' => 'ግንኙነት/ሕጋዊ መረጃ',
         'terms' => 'ደንቦች እና ሁኔታዎች',
         'cookies' => 'ኩኪዎች',

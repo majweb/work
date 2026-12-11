@@ -1351,6 +1351,7 @@ return [
         'subscribe' => 'SKRÁ SIG',
         'privacy_notice' => 'MEÐ ÞVÍ AÐ SKRÁ ÞIG SAMÞYKKIR ÞÚ PERSÓNUVERNDARSTEFNU OKKAR.',
         'privacy_policy' => 'PERSÓNUVERNDARSTEFNA',
+        'cookie_settings' => 'STILLINGAR VAFRAKAKA',
         'owner' => 'SAMBAND/LAGALEGAR UPPLÝSINGAR',
         'terms' => 'REGLUGERÐ/SKILMÁLAR',
         'cookies' => 'VAFRAKÖKUR',

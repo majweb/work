@@ -1339,6 +1339,7 @@ return [
         'subscribe' => 'הירשם לניוזלטר',
         'privacy_notice' => 'בהרשמתך, אתה מסכים למדיניות הפרטיות שלנו.',
         'privacy_policy' => 'מדיניות פרטיות',
+        'cookie_settings' => 'הגדרות עוגיות',
         'owner' => 'יצירת קשר / מידע משפטי',
         'terms' => 'תקנון',
         'cookies' => 'עוגיות (Cookies)',

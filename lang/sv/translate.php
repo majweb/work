@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'PRENUMERERA',
         'privacy_notice' => 'GENOM ATT PRENUMERERA GODKÄNNER DU VÅR INTEGRITETSPOLICY.',
         'privacy_policy' => 'INTEGRITETSPOLICY',
+        'cookie_settings' => 'COOKIEINSTÄLLNINGAR',
         'owner' => 'KONTAKT/JURIDISK INFORMATION',
         'terms' => 'ANVÄNDARVILLKOR',
         'cookies' => 'COOKIES',

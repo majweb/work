@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'NAROČI SE',
         'privacy_notice' => 'Z NAROČILOM SE STRINJATE Z NAŠO POLITIKO ZASEBNOSTI.',
         'privacy_policy' => 'POLITIKA ZASEBNOSTI',
+        'cookie_settings' => 'NASTAVITVE PIŠKOTKOV',
         'owner' => 'KONTAKT/PRAVNE INFORMACIJE',
         'terms' => 'POGOJI',
         'cookies' => 'PIŠKOTKI',
