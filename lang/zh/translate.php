@@ -1352,6 +1352,7 @@ return [
         'subscribe' => '订阅',
         'privacy_notice' => '订阅即表示您接受我们的隐私政策。',
         'privacy_policy' => '隐私政策',
+        'cookie_settings' => 'Cookie 设置',
         'owner' => '联系/法律信息',
         'terms' => '服务条款',
         'cookies' => 'Cookies',

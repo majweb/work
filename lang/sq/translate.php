@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'REGJISTROHU',
         'privacy_notice' => 'DUKE U REGJISTRUAR, JU PRANONI POLITIKËN TONË TË PRIVATËSISË.',
         'privacy_policy' => 'POLITIKA E PRIVATËSISË',
+        'cookie_settings' => 'CILËSIMET E COOKIES',
         'owner' => 'KONTAKTI/INFORMACIONET LIGJORE',
         'terms' => 'KUSHTET',
         'cookies' => 'COOKIES',

@@ -1343,6 +1343,7 @@ return [
         'subscribe' => 'TILMELD',
         'privacy_notice' => 'VED AT TILMELDE DIG ACCEPTERER DU VORES PRIVATLIVSPOLITIK.',
         'privacy_policy' => 'PRIVATLIVSPOLITIK',
+        'cookie_settings' => 'COOKIEINDSTILLINGER',
         'owner' => 'KONTAKT / JURIDISK INFORMATION',
         'terms' => 'HANDELSBETINGELSER',
         'cookies' => 'COOKIES',

@@ -1346,6 +1346,7 @@ return [
         'subscribe' => 'ĐĂNG KÝ',
         'privacy_notice' => 'BẰNG CÁCH ĐĂNG KÝ, BẠN CHẤP NHẬN CHÍNH SÁCH BẢO MẬT CỦA CHÚNG TÔI.',
         'privacy_policy' => 'CHÍNH SÁCH BẢO MẬT',
+        'cookie_settings' => 'CÀI ĐẶT COOKIE',
         'owner' => 'LIÊN HỆ/THÔNG TIN PHÁP LÝ',
         'terms' => 'ĐIỀU KHOẢN DỊCH VỤ',
         'cookies' => 'COOKIES',

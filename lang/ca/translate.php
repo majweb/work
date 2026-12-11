@@ -1335,6 +1335,7 @@ return [
         'subscribe' => 'SUBSCRIU-TE',
         'privacy_notice' => 'EN SUBSCRIURE’T, ACCEPTES LA NOSTRA POLÍTICA DE PRIVACITAT.',
         'privacy_policy' => 'POLÍTICA DE PRIVACITAT',
+        'cookie_settings' => 'CONFIGURACIÓ DE GALETES',
         'owner' => 'CONTACTE/INFORMACIÓ LEGAL',
         'terms' => 'REGULAMENT',
         'cookies' => 'COOKIES',

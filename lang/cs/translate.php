@@ -2673,6 +2673,7 @@ return [
         'privacy_notice' => 'PŘIHLÁŠENÍM SOUHLASÍTE S NAŠIMI ZÁSADAMI OCHRANY OSOBNÍCH ÚDAJŮ.',
 
         'privacy_policy' => 'ZÁSADY OCHRANY OSOBNÍCH ÚDAJŮ',
+        'cookie_settings' => 'NASTAVENÍ COOKIES',
 
         'owner' => 'KONTAKT/PRÁVNÍ INFORMACE',
 

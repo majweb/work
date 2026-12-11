@@ -1351,6 +1351,7 @@ return [
         'subscribe' => 'ZAPISZ SIĘ',
         'privacy_notice' => 'ZAPISUJĄC SIĘ, AKCEPTUJESZ NASZĄ POLITYKĘ PRYWATNOŚCI.',
         'privacy_policy' => 'POLITYKA PRYWATNOŚCI',
+        'cookie_settings' => 'USTAWIENIA COOKIES',
         'owner' => 'KONTAKT/INFORMACJE PRAWNE',
         'terms' => 'REGULAMIN',
         'cookies' => 'COOKIES',

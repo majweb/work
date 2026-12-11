@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'SUBSCREVER',
         'privacy_notice' => 'AO SUBSCREVER, ACEITA A NOSSA POLÍTICA DE PRIVACIDADE.',
         'privacy_policy' => 'POLÍTICA DE PRIVACIDADE',
+        'cookie_settings' => 'DEFINIÇÕES DE COOKIES',
         'owner' => 'CONTACTO/INFORMAÇÃO LEGAL',
         'terms' => 'TERMOS',
         'cookies' => 'COOKIES',

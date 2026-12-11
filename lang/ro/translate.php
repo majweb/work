@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'ABONAȚI-VĂ',
         'privacy_notice' => 'PRIN ABONARE, ACCEPTAȚI POLITICA NOASTRĂ DE CONFIDENȚIALITATE.',
         'privacy_policy' => 'POLITICA DE CONFIDENȚIALITATE',
+        'cookie_settings' => 'SETĂRI COOKIE',
         'owner' => 'CONTACT/INFORMAȚII LEGALE',
         'terms' => 'TERMENI',
         'cookies' => 'COOKIES',

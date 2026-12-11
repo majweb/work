@@ -1353,6 +1353,7 @@ return [
         'subscribe' => 'SUSCRIBIRSE',
         'privacy_notice' => 'AL SUSCRIBIRSE, ACEPTA NUESTRA POLÍTICA DE PRIVACIDAD.',
         'privacy_policy' => 'POLÍTICA DE PRIVACIDAD',
+        'cookie_settings' => 'CONFIGURACIÓN DE COOKIES',
         'owner' => 'CONTACTO/INFORMACIÓN LEGAL',
         'terms' => 'REGLAMENTO',
         'cookies' => 'COOKIES',

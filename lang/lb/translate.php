@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'REGISTRÉIEREN',
         'privacy_notice' => 'ANDEMS DIR IECH REGISTRÉIERT, ACCEPTÉIERT DIR EIS DATESCHUTZPOLITIK.',
         'privacy_policy' => 'DATESCHUTZPOLITIK',
+        'cookie_settings' => 'COOKIE-ASTELLUNGEN',
         'owner' => 'KONTAKT/RECHTSINFORMATIOUNEN',
         'terms' => 'BEDINGUNGEN',
         'cookies' => 'COOKIES',

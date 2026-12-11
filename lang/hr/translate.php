@@ -1354,6 +1354,7 @@ return [
         'subscribe' => 'PRETPLATITE SE',
         'privacy_notice' => 'PRETPLATOM PRIHVAĆATE NAŠA PRAVILA PRIVATNOSTI.',
         'privacy_policy' => 'PRAVILA PRIVATNOSTI',
+        'cookie_settings' => 'POSTAVKE KOLAČIĆA',
         'owner' => 'KONTAKT/PRAVNE INFORMACIJE',
         'terms' => 'UVJETI KORIŠTENJA',
         'cookies' => 'KOLAČIĆI',

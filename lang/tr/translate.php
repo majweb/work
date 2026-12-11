@@ -1355,6 +1355,7 @@ return [
         'subscribe' => 'KAYDOL',
         'privacy_notice' => 'KAYDOLARAK GİZLİLİK POLİTİKAMIZI KABUL ETMIŞ OLURSUNUZ.',
         'privacy_policy' => 'GİZLİLİK POLİTİKASI',
+        'cookie_settings' => 'ÇEREZ AYARLARI',
         'owner' => 'İLETİŞİM/YASAL BİLGİLER',
         'terms' => 'KULLANIM KOŞULLARI',
         'cookies' => 'ÇEREZLER',

@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'ÝAZYL',
         'privacy_notice' => 'ÝAZYLMAGYŇYZ BILEN, GIZLINLIK SYÝASATYMYZY KABUL EDÝÄRSIŇIZ.',
         'privacy_policy' => 'GIZLINLIK SYÝASATY',
+        'cookie_settings' => 'COOKIE SAZLAMALARY',
         'owner' => 'HABARLAŞMAK / HUQUKY MAGLUMATLAR',
         'terms' => 'DÜZGÜNAMALAR',
         'cookies' => 'COOKIES',

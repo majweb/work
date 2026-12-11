@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'ΕΓΓΡΑΦΗ',
         'privacy_notice' => 'ΜΕ ΤΗΝ ΕΓΓΡΑΦΗ ΣΑΣ, ΑΠΟΔΕΧΕΣΤΕ ΤΗΝ ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ ΜΑΣ.',
         'privacy_policy' => 'ΠΟΛΙΤΙΚΗ ΑΠΟΡΡΗΤΟΥ',
+        'cookie_settings' => 'ΡΥΘΜΙΣΕΙΣ COOKIES',
         'owner' => 'ΕΠΙΚΟΙΝΩΝΙΑ/ΝΟΜΙΚΕΣ ΠΛΗΡΟΦΟΡΙΕΣ',
         'terms' => 'ΟΡΟΙ ΧΡΗΣΗΣ',
         'cookies' => 'COOKIES',

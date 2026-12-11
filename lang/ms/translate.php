@@ -1337,6 +1337,7 @@ return [
         'subscribe' => 'DAFTAR',
         'privacy_notice' => 'DENGAN MENDAFTAR, ANDA MENERIMA DASAR PRIVASI KAMI.',
         'privacy_policy' => 'DASAR PRIVASI',
+        'cookie_settings' => 'TETAPAN KUKI',
         'owner' => 'HUBUNGI/MAKLUMAT UNDANG-UNDANG',
         'terms' => 'TERMA',
         'cookies' => 'COOKIES',

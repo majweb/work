@@ -1337,6 +1337,7 @@ return [
         'subscribe' => 'PIERAKSTĪTIES',
         'privacy_notice' => 'PIERAKSTOTIES, JŪS PIEKRĪTAT MŪSU PRIVĀTUMA POLITIKAI.',
         'privacy_policy' => 'PRIVĀTUMA POLITIKA',
+        'cookie_settings' => 'SĪKDATŅU IESTATĪJUMI',
         'owner' => 'KONTAKTI/TIESISKĀ INFORMĀCIJA',
         'terms' => 'NOTEIKUMI',
         'cookies' => 'SĪKDATŅI',

@@ -1336,6 +1336,7 @@ return [
         'subscribe' => 'ABONNIEREN',
         'privacy_notice' => 'MIT DER ANMELDUNG AKZEPTIEREN SIE UNSERE DATENSCHUTZERKLÄRUNG.',
         'privacy_policy' => 'DATENSCHUTZERKLÄRUNG',
+        'cookie_settings' => 'COOKIE-EINSTELLUNGEN',
         'owner' => 'KONTAKT/IMPRESSUM',
         'terms' => 'AGB',
         'cookies' => 'COOKIES',

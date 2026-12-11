@@ -1338,6 +1338,7 @@ return [
         'subscribe' => 'PRENUMERUOTI',
         'privacy_notice' => 'PRENUMERUODAMI JŪS SUTINKATE SU MŪSŲ PRIVATUMO POLITIKA.',
         'privacy_policy' => 'PRIVATUMO POLITIKA',
+        'cookie_settings' => 'SLAPUKŲ NUSTATYMAI',
         'owner' => 'KONTAKTAI/TEISINĖ INFORMACIJA',
         'terms' => 'SĄLYGOS',
         'cookies' => 'SLAPUKAI',

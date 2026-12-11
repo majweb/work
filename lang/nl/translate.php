@@ -1337,6 +1337,7 @@ return [
         'subscribe' => 'SCHRIJF IN',
         'privacy_notice' => 'DOOR U IN TE SCHRIJVEN, GAAT U AKKOORD MET ONS PRIVACYBELEID.',
         'privacy_policy' => 'PRIVACYBELEID',
+        'cookie_settings' => 'COOKIE-INSTELLINGEN',
         'owner' => 'CONTACT/JURIDISCHE INFORMATIE',
         'terms' => 'VOORWAARDEN',
         'cookies' => 'COOKIES',

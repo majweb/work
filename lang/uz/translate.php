@@ -1352,6 +1352,7 @@ return [
         'subscribe' => 'YOZILISH',
         'privacy_notice' => 'YOZILISH BILAN SIZ MAXFIYLIK SİYOSATIMIZNI QABUL QILASIZ.',
         'privacy_policy' => 'MAXFIYLIK SIYOSATI',
+        'cookie_settings' => 'COOKIE SOZLAMALARI',
         'owner' => 'ALOQA/HUQUQIY MAʼLUMOTLAR',
         'terms' => 'XIZMAT KO‘RSATISH SHARTLARI',
         'cookies' => 'COOKIES',
