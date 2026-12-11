@@ -35,7 +35,9 @@ class NewsletterTranslator
                         ."You receive a JSON object. Return a JSON object with exactly the same keys, where every value is translated into {$language}.\n"
                         .'Keep all HTML tags, attributes and URLs exactly as they are and translate only the visible text. '
                         .'Leave placeholders such as [[remove]] or {{...}} untouched. Keep numbers, salaries, currencies and company names unchanged. '
-                        .'Use natural, friendly language suitable for job seekers. Do not add or remove information.',
+                        .'Use natural, friendly language suitable for job seekers. Do not add or remove information. '
+                        .'Keys starting with "footer_" are a legal notice (commercial information, GDPR rights): translate them faithfully and formally, '
+                        .'and keep the company name "Work 4 You Global OÜ", the address, the registration number and e-mail addresses exactly as they are.',
                 ],
                 ['role' => 'user', 'content' => json_encode($texts, JSON_UNESCAPED_UNICODE)],
             ],

@@ -19,8 +19,8 @@
     {{offer_*}}         dane jednej oferty - blok OFFER powtarzany dla każdej oferty
     {{categories_heading}} nagłówek sekcji branż
     {{category_*}}      nazwa i link jednej branży - blok CATEGORY powtarzany dla każdej branży
-    {{footer_reason}}   dlaczego odbiorca dostaje maila
-    {{unsubscribe_text}} tekst linku wypisu
+    {{footer_*}}        akapity stopki prawnej (commercial, controller, rights, unsubscribe, privacy) - gotowy HTML z linkami
+    (link wypisu [[remove]] jest w akapicie footer_unsubscribe)
   Sekcje ofert (OFFERS) i branż (CATEGORIES) można usunąć w całości, jeśli newsletter ich nie zawiera.
 -->
 <html lang="{{lang}}" dir="{{dir}}" xmlns="http://www.w3.org/1999/xhtml">
@@ -147,12 +147,11 @@
           <tr>
             <td class="px" align="center" style="background:#0a2c5c; padding:26px 36px; text-align:center;">
               <p style="margin:0 0 10px; font-size:15px; font-weight:bold; color:#ffffff;">Work4you.global</p>
-              <p style="margin:0 0 14px; font-size:13px; line-height:1.55; color:#c9d8ee;">{{footer_reason}}</p>
-              <p style="margin:0; font-size:13px;">
-                <a href="https://work4you.global" target="_blank" style="color:#ffffff; text-decoration:underline;">work4you.global</a>
-                <span style="color:#6f8bb3;">&nbsp;|&nbsp;</span>
-                <a href="[[remove]]" target="_blank" style="color:#ffffff; text-decoration:underline;">{{unsubscribe_text}}</a>
-              </p>
+              <p style="margin:0 0 10px; font-size:11px; line-height:1.55; color:#c9d8ee; text-align:{{align}};">{{footer_commercial}}</p>
+              <p style="margin:0 0 10px; font-size:11px; line-height:1.55; color:#c9d8ee; text-align:{{align}};">{{footer_controller}}</p>
+              <p style="margin:0 0 10px; font-size:11px; line-height:1.55; color:#c9d8ee; text-align:{{align}};">{{footer_rights}}</p>
+              <p style="margin:0 0 10px; font-size:11px; line-height:1.55; color:#c9d8ee; text-align:{{align}};">{{footer_unsubscribe}}</p>
+              <p style="margin:0; font-size:11px; line-height:1.55; color:#c9d8ee; text-align:{{align}};">{{footer_privacy}}</p>
             </td>
           </tr>
 
