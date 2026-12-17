@@ -316,15 +316,26 @@ watch(changeLang, (newVal) => {
 });
 const dispatchAction = (data) => router.post(route('front.language.store', { language: data.value }), {}, { preserveScroll: true });
 const resetLang = (data) => router.post(route('front.language.store', { language: data }), {}, { preserveScroll: true });
+// Sortowanie wg języka strony, nie domyślnego locale środowiska: SSR (Node, en-US) i przeglądarka
+// (np. pl) sortują inaczej litery typu "Ł", co dawało inną kolejność i hydration mismatch.
+const langCollator = computed(() => {
+    try {
+        return new Intl.Collator(page.props.language || 'en');
+    } catch (e) {
+        return new Intl.Collator('en');
+    }
+});
+
 const sortLangs = computed(() => {
     let langs = page.props.languages || [];
+    const collator = langCollator.value;
 
     return [...langs]
         .map(l => ({
             ...l,
             searchString: Object.values(l.allLabels || {}).join(' ').toLowerCase() + ' ' + l.label.toLowerCase() + ' ' + l.value.toLowerCase()
         }))
-        .sort((a, b) => a.label.localeCompare(b.label));
+        .sort((a, b) => collator.compare(a.label, b.label));
 });
 
 const getFlagCode = (langCode) => {
