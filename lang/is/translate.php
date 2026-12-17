@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Tilboði bætt við',
     'updatedProject' => 'Tilboð uppfært',
     'deleteRecruit' => 'Ráðningaraðila eytt',
+    'deleteRecruitBlocked' => 'Ekki er hægt að eyða ráðningaraðilanum þar sem tengd gögn eru til staðar (t.d. auglýsingar, umsóknir eða umsækjendur). Lokaðu frekar á aðganginn í stillingum ráðningaraðila.',
     'updateRecruit' => 'Ráðningaraðili uppfærður',
     'add' => 'Bæta við',
     'questions' => 'Spurningar',

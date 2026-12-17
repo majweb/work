@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Oferta afegida',
     'updatedProject' => 'Oferta actualitzada',
     'deleteRecruit' => 'Reclutador eliminat',
+    'deleteRecruitBlocked' => 'No es pot eliminar el reclutador perquè té dades associades (p. ex., ofertes, candidatures o candidats). En lloc d’això, bloqueja el seu compte a la configuració del reclutador.',
     'updateRecruit' => 'Reclutador actualitzat',
     'add' => 'Afegeix',
     'questions' => 'Preguntes',

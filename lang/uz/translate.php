@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Taklif qo‘shildi',
     'updatedProject' => 'Taklif yangilandi',
     'deleteRecruit' => 'Rekruiter o‘chirildi',
+    'deleteRecruitBlocked' => 'Rekruterni o‘chirib bo‘lmaydi, chunki unga bog‘liq ma’lumotlar mavjud (masalan, e’lonlar, arizalar yoki nomzodlar). Buning o‘rniga uning hisobini rekruter sozlamalarida bloklang.',
     'updateRecruit' => 'Rekruiter yangilandi',
     'add' => 'Qo‘shish',
     'questions' => 'Savollar',

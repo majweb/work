@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Oferta adicionada',
     'updatedProject' => 'Oferta atualizada',
     'deleteRecruit' => 'Recrutador eliminado',
+    'deleteRecruitBlocked' => 'Não é possível eliminar o recrutador porque tem dados associados (ex.: anúncios, candidaturas ou candidatos). Em vez disso, bloqueie a conta nas definições do recrutador.',
     'updateRecruit' => 'Recrutador atualizado',
     'add' => 'Adicionar',
     'questions' => 'Perguntas',

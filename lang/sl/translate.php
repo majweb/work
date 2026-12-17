@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Ponudba dodana',
     'updatedProject' => 'Ponudba posodobljena',
     'deleteRecruit' => 'Rekruter izbrisan',
+    'deleteRecruitBlocked' => 'Kadrovika ni mogoče izbrisati, ker ima povezane podatke (npr. oglase, prijave ali kandidate). Namesto tega blokirajte njegov račun v nastavitvah kadrovika.',
     'updateRecruit' => 'Rekruter posodobljen',
     'add' => 'Dodaj',
     'questions' => 'Vprašanja',

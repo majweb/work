@@ -95,6 +95,7 @@ return [
     'addedProject' => '제안 추가됨',
     'updatedProject' => '제안 업데이트됨',
     'deleteRecruit' => '채용담당자 삭제됨',
+    'deleteRecruitBlocked' => '연결된 데이터(예: 채용 공고, 지원서 또는 후보자)가 있어 채용 담당자를 삭제할 수 없습니다. 대신 채용 담당자 설정에서 계정을 차단하세요.',
     'updateRecruit' => '채용담당자 업데이트됨',
     'add' => '추가',
     'questions' => '질문',

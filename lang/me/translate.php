@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Dodata ponuda',
     'updatedProject' => 'Ažurirana ponuda',
     'deleteRecruit' => 'Obrisan rekruter',
+    'deleteRecruitBlocked' => 'Regrutera nije moguće izbrisati jer ima povezane podatke (npr. oglase, prijave ili kandidate). Umjesto toga blokirajte njegov nalog u podešavanjima regrutera.',
     'updateRecruit' => 'Ažuriran rekruter',
     'add' => 'Dodaj',
     'questions' => 'Pitanja',

@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Teklif eklendi',
     'updatedProject' => 'Teklif güncellendi',
     'deleteRecruit' => 'İşe alım uzmanı silindi',
+    'deleteRecruitBlocked' => 'İşe alım uzmanı silinemiyor çünkü bağlantılı verileri var (ör. ilanlar, başvurular veya adaylar). Bunun yerine hesabını işe alım uzmanı ayarlarından engelleyin.',
     'updateRecruit' => 'İşe alım uzmanı güncellendi',
     'add' => 'Ekle',
     'questions' => 'Sorular',

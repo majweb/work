@@ -92,6 +92,7 @@ return [
     'addedProject' => 'Jobannoncen er blevet tilføjet',
     'updatedProject' => 'Jobannoncen er blevet opdateret',
     'deleteRecruit' => 'Rekruttereren er blevet slettet',
+    'deleteRecruitBlocked' => 'Rekrutteringsansvarlig kan ikke slettes, fordi der er tilknyttede data (f.eks. jobopslag, ansøgninger eller kandidater). Bloker i stedet kontoen i rekrutteringsindstillingerne.',
     'updateRecruit' => 'Rekruttereren er blevet opdateret',
     'add' => 'Tilføj',
     'questions' => 'Spørgsmål',

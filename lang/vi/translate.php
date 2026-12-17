@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Đã thêm tin tuyển dụng',
     'updatedProject' => 'Đã cập nhật tin tuyển dụng',
     'deleteRecruit' => 'Đã xóa nhà tuyển dụng',
+    'deleteRecruitBlocked' => 'Không thể xóa nhà tuyển dụng vì có dữ liệu liên quan (ví dụ: tin tuyển dụng, đơn ứng tuyển hoặc ứng viên). Thay vào đó, hãy chặn tài khoản của họ trong phần cài đặt nhà tuyển dụng.',
     'updateRecruit' => 'Đã cập nhật nhà tuyển dụng',
     'add' => 'Thêm',
     'questions' => 'Câu hỏi',

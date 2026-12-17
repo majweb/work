@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Elan əlavə edildi',
     'updatedProject' => 'Elan yeniləndi',
     'deleteRecruit' => 'Rekruter silindi',
+    'deleteRecruitBlocked' => 'İşə qəbul mütəxəssisini silmək mümkün deyil, çünki onunla bağlı məlumatlar var (məs. elanlar, müraciətlər və ya namizədlər). Bunun əvəzinə onun hesabını parametrlərdə bloklayın.',
     'updateRecruit' => 'Rekruter yeniləndi',
     'add' => 'Əlavə et',
     'questions' => 'Suallar',

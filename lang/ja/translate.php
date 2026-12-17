@@ -95,6 +95,7 @@ return [
     'addedProject' => '求人を追加しました',
     'updatedProject' => '求人を更新しました',
     'deleteRecruit' => '採用担当者を削除しました',
+    'deleteRecruitBlocked' => '関連データ（求人、応募、候補者など）があるため、このリクルーターは削除できません。代わりにリクルーター設定でアカウントをブロックしてください。',
     'updateRecruit' => '採用担当者を更新しました',
     'add' => '追加',
     'questions' => '質問一覧',

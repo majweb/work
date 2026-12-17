@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Offre ajoutée',
     'updatedProject' => 'Offre mise à jour',
     'deleteRecruit' => 'Recruteur supprimé',
+    'deleteRecruitBlocked' => 'Ce recruteur ne peut pas être supprimé car des données lui sont associées (ex. offres, candidatures ou candidats). Bloquez plutôt son compte dans les paramètres du recruteur.',
     'updateRecruit' => 'Recruteur mis à jour',
     'add' => 'Ajouter',
     'questions' => 'Questions',

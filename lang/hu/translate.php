@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Ajánlat hozzáadva',
     'updatedProject' => 'Ajánlat frissítve',
     'deleteRecruit' => 'Toborzó törölve',
+    'deleteRecruitBlocked' => 'A toborzó nem törölhető, mert kapcsolódó adatai vannak (pl. álláshirdetések, jelentkezések vagy jelöltek). Ehelyett tiltsa le a fiókját a toborzó beállításaiban.',
     'updateRecruit' => 'Toborzó frissítve',
     'add' => 'Hozzáadás',
     'questions' => 'Kérdések',

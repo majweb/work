@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Erbjudande tillagt',
     'updatedProject' => 'Erbjudande uppdaterat',
     'deleteRecruit' => 'Rekryterare raderad',
+    'deleteRecruitBlocked' => 'Rekryteraren kan inte tas bort eftersom det finns kopplade uppgifter (t.ex. annonser, ansökningar eller kandidater). Blockera istället kontot i rekryterarens inställningar.',
     'updateRecruit' => 'Rekryterare uppdaterad',
     'add' => 'Lägg till',
     'questions' => 'Frågor',

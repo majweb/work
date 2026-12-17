@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Pridaná ponuka',
     'updatedProject' => 'Aktualizovaná ponuka',
     'deleteRecruit' => 'Odstránený náborár',
+    'deleteRecruitBlocked' => 'Náborára nemožno odstrániť, pretože má prepojené údaje (napr. inzeráty, žiadosti alebo kandidátov). Namiesto toho zablokujte jeho účet v nastaveniach náborára.',
     'updateRecruit' => 'Aktualizovaný náborár',
     'add' => 'Pridať',
     'questions' => 'Otázky',

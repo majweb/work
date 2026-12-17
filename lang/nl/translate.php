@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Vacature toegevoegd',
     'updatedProject' => 'Vacature bijgewerkt',
     'deleteRecruit' => 'Wervingsmedewerker verwijderd',
+    'deleteRecruitBlocked' => 'Deze recruiter kan niet worden verwijderd omdat er gekoppelde gegevens zijn (bijv. vacatures, sollicitaties of kandidaten). Blokkeer in plaats daarvan het account in de recruiterinstellingen.',
     'updateRecruit' => 'Wervingsmedewerker bijgewerkt',
     'add' => 'Toevoegen',
     'questions' => 'Vragen',

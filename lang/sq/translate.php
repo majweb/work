@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Oferta u shtua',
     'updatedProject' => 'Oferta u përditësua',
     'deleteRecruit' => 'Rekrutuesi u fshi',
+    'deleteRecruitBlocked' => 'Rekrutuesi nuk mund të fshihet sepse ka të dhëna të lidhura (p.sh. njoftime pune, aplikime ose kandidatë). Në vend të kësaj, bllokoni llogarinë e tij te cilësimet e rekrutuesit.',
     'updateRecruit' => 'Rekrutuesi u përditësua',
     'add' => 'Shto',
     'questions' => 'Pyetjet',

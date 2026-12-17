@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreRecruitRequest;
 use App\Models\User;
 use App\Notifications\SystemActivityNotification;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -149,11 +150,60 @@ class RecruitController extends Controller
     public function destroy(User $recruit)
     {
         Gate::authorize('delete',$recruit);
+
+        if ($this->hasLinkedData($recruit)) {
+            session()->flash('flash.banner', __('translate.deleteRecruitBlocked'));
+            session()->flash('flash.bannerStyle', 'danger');
+            return back();
+        }
+
         $recruit->delete();
         \Illuminate\Support\Facades\Cache::forget("user_" . auth()->id() . "_recruits");
         session()->flash('flash.banner', __('translate.deleteRecruit'));
         session()->flash('flash.bannerStyle', 'success');
         return to_route('recruits.index');
+    }
+
+    /**
+     * Czy rekruter ma dane, które przy usunięciu konta zablokowałyby zapytanie (klucze bez ON DELETE)
+     * albo zostałyby skasowane kaskadowo razem z nim (aplikacje, kandydaci, wiadomości).
+     * Takiego rekrutera firma powinna zablokować zamiast usuwać.
+     */
+    private function hasLinkedData(User $recruit): bool
+    {
+        $id = $recruit->id;
+
+        $checks = [
+            ['projects', ['user_id', 'recruiter_id']],
+            ['aplications', ['recruiter_id', 'opened_by_user_id', 'status_changed_by_user_id']],
+            ['candidates', ['created_by_id']],
+            ['candidate_questions', ['created_by_id']],
+            ['tags', ['user_id']],
+            ['conversations', ['employer_id']],
+            ['messages', ['sender_id']],
+            ['articles', ['user_id']],
+            ['banners', ['user_id']],
+            ['orders', ['user_id']],
+            ['transactions', ['user_id']],
+            ['change_products', ['user_id']],
+            ['users', ['recruiter_from_firm_id']],
+        ];
+
+        foreach ($checks as [$table, $columns]) {
+            $exists = DB::table($table)
+                ->where(function ($q) use ($columns, $id) {
+                    foreach ($columns as $column) {
+                        $q->orWhere($column, $id);
+                    }
+                })
+                ->exists();
+
+            if ($exists) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

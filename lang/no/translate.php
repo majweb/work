@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Tilbud lagt til',
     'updatedProject' => 'Tilbud oppdatert',
     'deleteRecruit' => 'Rekrutterer slettet',
+    'deleteRecruitBlocked' => 'Rekruttereren kan ikke slettes fordi det finnes tilknyttede data (f.eks. annonser, søknader eller kandidater). Blokker i stedet kontoen i rekrutterer-innstillingene.',
     'updateRecruit' => 'Rekrutterer oppdatert',
     'add' => 'Legg til',
     'questions' => 'Spørsmål',

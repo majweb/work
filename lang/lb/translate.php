@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Offert derbäigesat',
     'updatedProject' => 'Offert aktualiséiert',
     'deleteRecruit' => 'Rekrutéierer geläscht',
+    'deleteRecruitBlocked' => 'De Recruiter kann net geläscht ginn, well et verbonne Donnéeë gëtt (z. B. Annoncen, Bewerbungen oder Kandidaten). Spärt amplaz säi Kont an de Recruiter-Astellungen.',
     'updateRecruit' => 'Rekrutéierer aktualiséiert',
     'add' => 'Derbäisetzen',
     'questions' => 'Froen',

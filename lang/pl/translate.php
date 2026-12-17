@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Dodano ofertę',
     'updatedProject' => 'Zaktualizowano ofertę',
     'deleteRecruit' => 'Usunięto rekrutera',
+    'deleteRecruitBlocked' => 'Nie można usunąć rekrutera, ponieważ ma powiązane dane (np. ogłoszenia, aplikacje lub kandydatów). Zamiast tego zablokuj jego konto w edycji rekrutera.',
     'updateRecruit' => 'Zaktualizowano rekrutera',
     'add' => 'Dodaj',
     'questions' => 'Pytania',

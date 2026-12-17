@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Offer added',
     'updatedProject' => 'Offer updated',
     'deleteRecruit' => 'Recruiter deleted',
+    'deleteRecruitBlocked' => 'This recruiter cannot be deleted because they have related data (e.g. job offers, applications or candidates). Block their account in the recruiter settings instead.',
     'updateRecruit' => 'Recruiter updated',
     'add' => 'Add',
     'questions' => 'Questions',

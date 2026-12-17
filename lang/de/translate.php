@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Angebot hinzugefügt',
     'updatedProject' => 'Angebot aktualisiert',
     'deleteRecruit' => 'Recruiter gelöscht',
+    'deleteRecruitBlocked' => 'Dieser Recruiter kann nicht gelöscht werden, da mit ihm Daten verknüpft sind (z. B. Stellenangebote, Bewerbungen oder Kandidaten). Sperren Sie stattdessen sein Konto in den Recruiter-Einstellungen.',
     'updateRecruit' => 'Recruiter aktualisiert',
     'add' => 'Hinzufügen',
     'questions' => 'Fragen',

@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Piedāvājums pievienots',
     'updatedProject' => 'Piedāvājums atjaunināts',
     'deleteRecruit' => 'Rekrutētājs dzēsts',
+    'deleteRecruitBlocked' => 'Personāla atlasītāju nevar dzēst, jo ar to ir saistīti dati (piem., sludinājumi, pieteikumi vai kandidāti). Tā vietā bloķējiet viņa kontu atlasītāja iestatījumos.',
     'updateRecruit' => 'Rekrutētājs atjaunināts',
     'add' => 'Pievienot',
     'questions' => 'Jautājumi',

@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Tawaran ditambah',
     'updatedProject' => 'Tawaran dikemaskini',
     'deleteRecruit' => 'Perekrut dipadam',
+    'deleteRecruitBlocked' => 'Perekrut tidak boleh dipadam kerana mempunyai data berkaitan (cth. iklan, permohonan atau calon). Sebaliknya, sekat akaunnya dalam tetapan perekrut.',
     'updateRecruit' => 'Perekrut dikemaskini',
     'add' => 'Tambah',
     'questions' => 'Soalan',

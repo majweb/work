@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Առաջարկն ավելացվել է',
     'updatedProject' => 'Առաջարկը թարմացվել է',
     'deleteRecruit' => 'Հավաքագրողը հեռացվել է',
+    'deleteRecruitBlocked' => 'Perekrut tidak dapat dihapus karena memiliki data terkait (mis. lowongan, lamaran, atau kandidat). Sebagai gantinya, blokir akunnya di pengaturan perekrut.',
     'updateRecruit' => 'Հավաքագրողը թարմացվել է',
     'add' => 'Ավելացնել',
     'questions' => 'Հարցեր',

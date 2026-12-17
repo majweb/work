@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Ofertă adăugată',
     'updatedProject' => 'Ofertă actualizată',
     'deleteRecruit' => 'Recrutor șters',
+    'deleteRecruitBlocked' => 'Recrutorul nu poate fi șters deoarece are date asociate (de ex. anunțuri, aplicații sau candidați). În schimb, blocați-i contul din setările recrutorului.',
     'updateRecruit' => 'Recrutor actualizat',
     'add' => 'Adăugați',
     'questions' => 'Întrebări',

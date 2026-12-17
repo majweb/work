@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Työpaikkailmoitus lisätty',
     'updatedProject' => 'Työpaikkailmoitus päivitetty',
     'deleteRecruit' => 'Rekrytoija poistettu',
+    'deleteRecruitBlocked' => 'Rekrytoijaa ei voi poistaa, koska häneen liittyy tietoja (esim. ilmoituksia, hakemuksia tai ehdokkaita). Estä sen sijaan hänen tilinsä rekrytoijan asetuksista.',
     'updateRecruit' => 'Rekrytoija päivitetty',
     'add' => 'Lisää',
     'questions' => 'Kysymykset',

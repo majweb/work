@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Pakkumine on lisatud',
     'updatedProject' => 'Pakkumine on uuendatud',
     'deleteRecruit' => 'Värbaja on eemaldatud',
+    'deleteRecruitBlocked' => 'Värbajat ei saa kustutada, sest tal on seotud andmeid (nt töökuulutused, kandideerimised või kandidaadid). Selle asemel blokeerige tema konto värbaja seadetes.',
     'updateRecruit' => 'Värbaja andmed on uuendatud',
     'add' => 'Lisa',
     'questions' => 'Küsimused',

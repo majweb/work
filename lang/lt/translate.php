@@ -96,6 +96,7 @@ return [
     'addedProject' => 'Pridėtas pasiūlymas',
     'updatedProject' => 'Atnaujintas pasiūlymas',
     'deleteRecruit' => 'Ištrintas rekrutuotojas',
+    'deleteRecruitBlocked' => 'Rekrutuotojo ištrinti negalima, nes su juo susieti duomenys (pvz., skelbimai, paraiškos ar kandidatai). Vietoj to užblokuokite jo paskyrą rekrutuotojo nustatymuose.',
     'updateRecruit' => 'Atnaujintas rekrutuotojas',
     'add' => 'Pridėti',
     'questions' => 'Klausimai',

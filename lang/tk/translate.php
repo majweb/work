@@ -95,6 +95,7 @@ return [
     'addedProject' => 'Teklip goşuldy',
     'updatedProject' => 'Teklip täzelendi',
     'deleteRecruit' => 'Rekruter pozuldy',
+    'deleteRecruitBlocked' => 'Işe alyjyny pozup bolmaýar, sebäbi onuň bilen baglanyşykly maglumatlar bar (meselem, bildirişler, arzalar ýa-da dalaşgärler). Munuň ýerine onuň hasabyny sazlamalarda petikläň.',
     'updateRecruit' => 'Rekruter täzelendi',
     'add' => 'Goş',
     'questions' => 'Soraglar',

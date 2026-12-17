@@ -95,6 +95,7 @@ return [
     'addedProject' => '已添加职位',
     'updatedProject' => '已更新职位',
     'deleteRecruit' => '已删除招聘人员',
+    'deleteRecruitBlocked' => '无法删除该招聘人员，因为其存在关联数据（如职位、申请或候选人）。请改为在招聘人员设置中封禁其账户。',
     'updateRecruit' => '已更新招聘人员',
     'add' => '添加',
     'questions' => '问题',

@@ -189,6 +189,7 @@ return [
     'updatedProject' => 'Nabídka byla aktualizována',
 
     'deleteRecruit' => 'Náborář byl smazán',
+    'deleteRecruitBlocked' => 'Náboráře nelze smazat, protože má propojená data (např. inzeráty, žádosti nebo kandidáty). Místo toho zablokujte jeho účet v nastavení náboráře.',
 
     'updateRecruit' => 'Náborář byl aktualizován',
 
