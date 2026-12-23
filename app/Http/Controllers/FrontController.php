@@ -172,7 +172,7 @@ class FrontController extends Controller
 
     public function projects(SearchStatisticService $searchStatisticService, DictionaryService $dictionaryService)
     {
-        $banners = BannerResource::collection(Banner::active()->get());
+        $banners = BannerResource::collection(Banner::withActiveBanner()->get());
 
         $searchStatisticService->log(request()->all());
 
@@ -881,7 +881,7 @@ class FrontController extends Controller
 
     public function Firms()
     {
-        $banners = BannerResource::collection(Banner::active()->get());
+        $banners = BannerResource::collection(Banner::withActiveBanner()->get());
         $query = User::role('firm')
             ->whereNull('user_blocked')
             ->where(function ($q) {
