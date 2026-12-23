@@ -3,6 +3,7 @@
 namespace Tests\Feature\Admin;
 
 use App\Models\Banner;
+use App\Models\Page;
 use App\Models\TemporaryFile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -141,5 +142,29 @@ class OwnBannerTest extends TestCase
 
         session(['selected_country' => 'pl']);
         $this->assertSame([$own->id], Banner::withActiveBanner()->pluck('id')->all());
+    }
+
+    public function test_offers_and_firms_pages_show_only_banners_of_selected_market(): void
+    {
+        Page::forceCreate(['id' => 12, 'name' => 'projects', 'title' => ['pl' => 'Oferty']]);
+        Page::forceCreate(['id' => 7, 'name' => 'firms', 'title' => ['pl' => 'Firmy']]);
+
+        $banners = [];
+        foreach (['pl', 'de'] as $market) {
+            $banners[$market] = Banner::create(['user_id' => null, 'url' => 'https://work4you.global/'.$market, 'lang' => [$this->market($market)], 'active' => true, 'active_admin' => true]);
+        }
+        // Firma bez opłaconego pakietu - jej baner się nie wyświetla
+        $firm = User::factory()->create();
+        Banner::create(['user_id' => $firm->id, 'url' => 'https://firma.pl', 'lang' => [$this->market('pl')], 'active' => true, 'active_admin' => true]);
+
+        foreach (['/projects', '/firms'] as $url) {
+            foreach ($banners as $market => $banner) {
+                $this->withSession(['selected_country' => $market])->get($url)
+                    ->assertOk()
+                    ->assertInertia(fn ($page) => $page
+                        ->has('banners', 1)
+                        ->where('banners.0.id', $banner->id));
+            }
+        }
     }
 }
