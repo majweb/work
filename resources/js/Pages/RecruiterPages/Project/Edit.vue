@@ -720,8 +720,12 @@ const updateProject = () => {
 
 
 const addAll = () => {
-    if(form.position.detailprojects || form.profession.detailprojects){
-        form.detailProjects = (form.position.detailprojects || form.profession.detailprojects).map(el=>el.id)
+    const duties = (form.position && form.position.detailprojects && form.position.detailprojects.length > 0)
+        ? form.position.detailprojects
+        : (form.profession && form.profession.detailprojects ? form.profession.detailprojects : []);
+
+    if (duties && duties.length > 0) {
+        form.detailProjects = duties.map(el => el.id);
     }
 }
 const zeroAll = () => {

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Models\Category;
+use App\Models\DetailProject;
 use App\Models\Project;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -77,5 +79,42 @@ class JobOfferTest extends TestCase
             ->has('offers.data', 1)
             ->where('offers.data.0.title.pl', 'Wczorajsza oferta')
         );
+    }
+
+    public function test_admin_loads_duties_only_for_selected_category(): void
+    {
+        $admin = User::factory()->create();
+        $admin->assignRole('admin');
+
+        $profession = Category::create(['title' => ['pl' => 'Spawacz']]);
+        $withDuties = Category::create(['title' => ['pl' => 'Spawacz TIG'], 'parent_id' => $profession->id]);
+        $withoutDuties = Category::create(['title' => ['pl' => 'Spawacz MIG'], 'parent_id' => $profession->id]);
+
+        $professionDuty = DetailProject::create(['name' => ['pl' => 'Spawanie']]);
+        $positionDuty = DetailProject::create(['name' => ['pl' => 'Spawanie TIG']]);
+        $profession->detailprojects()->attach($professionDuty);
+        $withDuties->detailprojects()->attach($positionDuty);
+
+        // Lista stanowisk bez czynności - z nimi odpowiedź ma dziesiątki MB
+        $this->actingAs($admin)
+            ->getJson(route('admin.job-offers.getChildsCategory', $profession->id))
+            ->assertOk()
+            ->assertJsonCount(2)
+            ->assertJsonMissingPath('0.detailprojects')
+            ->assertJsonMissingPath('1.detailprojects');
+
+        // Edycja oferty dociąga czynności wybranego zawodu lub stanowiska
+        $this->getJson(route('projects.category-details', $profession->id))
+            ->assertOk()
+            ->assertJsonCount(1, 'detailprojects')
+            ->assertJsonPath('detailprojects.0.id', $professionDuty->id)
+            ->assertJsonPath('detailprojects.0.name.pl', 'Spawanie');
+
+        $this->getJson(route('projects.category-details', $withDuties->id))
+            ->assertJsonPath('detailprojects.0.id', $positionDuty->id);
+
+        $this->getJson(route('projects.category-details', $withoutDuties->id))
+            ->assertOk()
+            ->assertExactJson(['detailprojects' => []]);
     }
 }

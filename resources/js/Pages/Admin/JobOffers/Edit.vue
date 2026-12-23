@@ -493,8 +493,11 @@ const filteredOffers = computed(() => {
 });
 
 const filteredDuties = computed(() => {
-    const duties = form.position?.detailprojects || form.profession?.detailprojects;
-    if (!duties) return [];
+    const duties = (form.position && form.position.detailprojects && form.position.detailprojects.length > 0)
+        ? form.position.detailprojects
+        : (form.profession && form.profession.detailprojects ? form.profession.detailprojects : []);
+
+    if (!duties || duties.length === 0) return [];
     if (!dutyFilter.value.trim()) return duties;
 
     const search = dutyFilter.value.toLowerCase().trim();
@@ -504,6 +507,22 @@ const filteredDuties = computed(() => {
         duty.name[lang]?.toLowerCase().includes(search)
     );
 });
+
+// Listy kategorii nie zawierają czynności (byłyby zbyt ciężkie) - dociągamy je tylko dla wybranego zawodu/stanowiska
+const fetchingDuties = ref(0);
+const loadDuties = async (category) => {
+    if (!category?.value || Array.isArray(category.detailprojects)) return;
+
+    fetchingDuties.value++;
+    try {
+        const response = await axios.get(route('projects.category-details', category.value));
+        category.detailprojects = response.data.detailprojects || [];
+    } catch (error) {
+        console.error('Error loading duties', error);
+    } finally {
+        fetchingDuties.value--;
+    }
+};
 
 watch(() => form.category, async (category) => {
     if (form.category) {
@@ -534,11 +553,12 @@ watch(() => form.profession, async (profession) => {
     }
     form.position = '';
     form.detailProjects = [];
-
+    await loadDuties(profession);
 });
 watch(() => form.position, async (position) => {
     form.title = '';
     form.detailProjects = [];
+    await loadDuties(position);
 });
 
 const updateProject = () => {
@@ -553,8 +573,12 @@ const updateProject = () => {
 
 
 const addAll = () => {
-    if(form.position.detailprojects || form.profession.detailprojects){
-        form.detailProjects = (form.position.detailprojects || form.profession.detailprojects).map(el=>el.id)
+    const duties = (form.position && form.position.detailprojects && form.position.detailprojects.length > 0)
+        ? form.position.detailprojects
+        : (form.profession && form.profession.detailprojects ? form.profession.detailprojects : []);
+
+    if (duties && duties.length > 0) {
+        form.detailProjects = duties.map(el => el.id);
     }
 }
 const zeroAll = () => {
@@ -1060,7 +1084,7 @@ onMounted(async () => {
 
                                 <!-- Prawa kolumna - obowiązki (pokazuje się gdy są dostępne) -->
                                 <div v-if="form.position || form.profession">
-                                    <div v-if="((form.position?.detailprojects && Object.keys(form.position.detailprojects).length) || (form.profession?.detailprojects && Object.keys(form.profession.detailprojects).length))" class="sticky top-4">
+                                    <div v-if="!fetchingDuties && ((form.position?.detailprojects && Object.keys(form.position.detailprojects).length) || (form.profession?.detailprojects && Object.keys(form.profession.detailprojects).length))" class="sticky top-4">
                                         <div class="bg-blue-50/50 rounded-[2.5rem] p-8 border border-blue-100/50">
                                             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
                                                 <h3 class="text-[10px] font-black text-[#0A2C5C] uppercase tracking-widest">{{ __('translate.detailProjects') }} *</h3>
